@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SEVA 2.0 is a sample digital public services portal.">
+<title>SEVA 2.0 | Government Services Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--navy:#102d63;--blue:#174a9b;--blue2:#2867c7;--ink:#172b4d;--muted:#63728a;--line:#e4eaf3;--paper:#f6f9fe;--saffron:#ed9b35;--green:#26965a;--shadow:0 12px 30px rgba(24,55,105,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f9fd;color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button,a,select{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b65f;outline-offset:3px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:white;padding:10px;z-index:10}
+.skip-link:focus{left:10px}
+.site-header{height:82px;background:rgba(255,255,255,.97);display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);gap:24px;border-bottom:1px solid #e9eef6;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px rgba(20,45,85,.04)}
+.brand{display:flex;align-items:center;gap:12px;min-width:210px}
+.brand-mark{width:48px;height:48px;display:grid;place-items:center;position:relative}
+.brand-mark svg{width:48px;height:48px}
+.brand-name{display:block;font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--navy);line-height:1.1}
+.brand-tagline{display:block;font-size:10px;font-weight:700;color:#52627d;letter-spacing:.35px;margin-top:3px}
+.primary-navigation{display:flex;align-items:center;gap:8px}
+.primary-navigation a{font-size:14px;font-weight:650;color:#263957;padding:11px 15px;border-radius:10px;white-space:nowrap}
+.primary-navigation a:hover,.primary-navigation a.active{background:#eaf1fc;color:var(--blue)}
+.header-actions{display:flex;align-items:center;gap:12px}
+.language{border:0;background:#f4f7fc;color:#34445f;padding:10px 12px;border-radius:10px;font-weight:600}
+.login-btn,.primary-btn{border:0;background:var(--navy);color:#fff;font-weight:700;padding:12px 23px;border-radius:12px;cursor:pointer;box-shadow:0 6px 14px rgba(16,45,99,.16)}
+.login-btn:hover,.primary-btn:hover{background:#1d56a8}
+.hero-section{min-height:390px;padding:54px max(7vw,28px) 40px;position:relative;overflow:hidden;background:linear-gradient(100deg,#eaf3ff 0%,#dcecff 47%,#b9d7fa 100%)}
+.hero-section:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;right:3%;top:-240px;background:rgba(255,255,255,.28)}
+.hero-section:after{content:"";position:absolute;right:-60px;bottom:0;width:53%;height:100%;background:linear-gradient(145deg,transparent 40%,rgba(255,255,255,.3));pointer-events:none}
+.hero-inner{max-width:1220px;margin:auto;position:relative;z-index:1}
+.hero-copy{max-width:620px;position:relative;z-index:2}
+.eyebrow{margin:0 0 12px;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800;color:#2860a8}
+.hero-section h1{font-size:clamp(36px,4.4vw,57px);line-height:1.08;letter-spacing:-2px;color:#102c61;margin:0 0 16px;max-width:570px}
+.hero-section .intro{font-size:18px;line-height:1.55;color:#263e65;max-width:570px;margin:0 0 24px;font-weight:500}
+.search-panel{max-width:850px;display:flex;align-items:center;background:white;border:1px solid #dce6f5;border-radius:17px;padding:7px;box-shadow:0 12px 28px rgba(28,67,127,.13);position:relative;z-index:3}
+.search-icon{font-size:22px;color:#3566a9;padding:0 14px}
+.search-panel input{flex:1;min-width:0;border:0;outline:0;padding:12px 4px;color:var(--ink);font-size:15px}
+.search-panel button{padding:14px 27px;border-radius:12px}
+.hero-building{position:absolute;right:5%;bottom:0;width:min(47%,590px);height:300px;z-index:1;opacity:.95}
+.tricolor{position:absolute;right:-65px;top:55px;width:300px;height:140px;transform:rotate(-23deg);z-index:0;opacity:.95}
+.location-strip{max-width:1220px;margin:0 auto;padding:28px 28px 12px}
+.section-title{text-align:center;margin:0 0 20px;font-size:25px;letter-spacing:-.7px;color:#122e61}
+.section-title:before,.section-title:after{content:"";display:inline-block;width:min(24vw,250px);height:1px;background:#d6deeb;vertical-align:middle;margin:0 22px}
+.state-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.state-card{border:1px solid #e7edf6;border-radius:17px;min-height:108px;padding:15px;background:white;display:flex;align-items:center;justify-content:center;gap:11px;flex-direction:column;box-shadow:0 5px 14px rgba(30,55,100,.045);transition:.2s;cursor:pointer;color:#182e58;font-weight:750}
+.state-card:hover,.state-card.selected{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#9bb9e8}
+.state-symbol{font-size:28px;line-height:1}
+.state-card:nth-child(1){background:#f1f6ff}.state-card:nth-child(2){background:#fff6e9}.state-card:nth-child(3){background:#eff9f1}.state-card:nth-child(4){background:#f3f2ff}
+.quick-section{max-width:1220px;margin:8px auto 0;padding:0 28px 42px}
+.quick-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.quick-card{border:1px solid #e6ebf4;border-radius:17px;min-height:112px;padding:17px 10px;background:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;font-size:14px;font-weight:750;cursor:pointer;transition:.2s;box-shadow:0 5px 13px rgba(30,55,100,.04)}
+.quick-card:hover,.quick-card.selected{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#a8c2e9}
+.quick-icon{font-size:29px;line-height:1}
+.quick-card:nth-child(1){background:#eaf3ff}.quick-card:nth-child(2){background:#edf8ef}.quick-card:nth-child(3){background:#fff0f0}.quick-card:nth-child(4){background:#f1efff}.quick-card:nth-child(5){background:#eaf3ff}.quick-card:nth-child(6){background:#fff4e8}
+.content-section{max-width:1220px;margin:0 auto;padding:20px 28px 56px}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.section-heading h2{font-size:29px;letter-spacing:-1px;margin:0;color:#122e61}
+.section-heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.filter-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.filter-row label{font-size:13px;font-weight:700;color:#435570}
+.filter-row select{border:1px solid #dce4ef;background:white;border-radius:10px;padding:11px 35px 11px 13px;color:#34445f;min-width:205px}
+.service-list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service-card{background:white;border:1px solid #e5ebf4;border-radius:17px;padding:22px;box-shadow:0 6px 18px rgba(27,55,100,.045);transition:.2s}
+.service-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.service-icon{width:48px;height:48px;border-radius:14px;background:#edf3ff;display:grid;place-items:center;font-size:24px}
+.service-tag{font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:#4471b2;background:#eef4ff;padding:6px 9px;border-radius:30px}
+.service-card h3{font-size:17px;margin:0 0 7px;color:#1b3158}
+.service-card p{font-size:13px;color:#65738a;line-height:1.65;min-height:43px;margin:0 0 17px}
+.service-card a{font-size:13px;font-weight:750;color:#1d57a8}
+.service-card a span{margin-left:5px}
+.empty-state{grid-column:1/-1;text-align:center;background:white;border-radius:15px;padding:32px;color:var(--muted)}
+.info-grid{max-width:1220px;margin:0 auto;padding:0 28px 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.info-panel{background:white;border:1px solid #e4eaf3;border-radius:18px;padding:26px;box-shadow:0 6px 18px rgba(27,55,100,.04)}
+.info-panel h2{font-size:22px;margin:0 0 8px;color:#15346b}
+.info-panel p{font-size:14px;color:#66758b}
+.form-row{display:flex;gap:10px;margin-top:17px}
+.form-row input,.form-field select{min-width:0;flex:1;border:1px solid #dce4ef;border-radius:10px;padding:13px 14px;background:#fff}
+.form-row button{white-space:nowrap}
+.status-note,.feedback{font-size:13px;color:#536782;margin-top:12px}
+.help-link{display:inline-flex;margin-top:10px;color:#1d57a8;font-weight:700;font-size:14px}
+.site-footer{background:#102b5c;color:#e8effb;padding:30px max(6vw,24px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px}
+.site-footer p{margin:0}
+.footer-note{opacity:.76}
+@media(max-width:1000px){.site-header{padding:0 22px}.brand{min-width:auto}.primary-navigation{gap:0}.primary-navigation a{padding:10px 9px;font-size:12px}.hero-building{right:-2%;width:48%;opacity:.55}.quick-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.site-header{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 18px;gap:10px}.brand-name{font-size:22px}.brand-mark,.brand-mark svg{width:40px;height:40px}.primary-navigation{order:3;width:100%;overflow:auto;justify-content:flex-start}.primary-navigation a{font-size:12px;padding:8px 10px}.header-actions{margin-left:auto}.language{display:none}.login-btn{padding:10px 16px}.hero-section{padding:42px 22px 34px;min-height:365px}.hero-section h1{font-size:39px}.hero-section .intro{font-size:15px;max-width:470px}.hero-building{width:75%;right:-18%;height:230px;opacity:.2}.search-panel{border-radius:13px}.search-panel input{font-size:13px}.search-panel button{padding:12px 16px}.location-strip,.quick-section,.content-section{padding-left:18px;padding-right:18px}.section-title{font-size:21px}.section-title:before,.section-title:after{width:8vw;margin:0 9px}.state-grid{grid-template-columns:repeat(2,1fr);gap:10px}.state-card{min-height:92px;font-size:13px}.quick-grid{grid-template-columns:repeat(2,1fr);gap:10px}.quick-card{min-height:100px}.section-heading{align-items:flex-start;flex-direction:column}.section-heading h2{font-size:25px}.service-list{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr;padding:0 18px 40px}.form-row{flex-direction:column}.form-row button{width:100%}.site-footer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="SEVA 2.0 home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M31 55C18 46 9 35 11 20c8 1 15 7 19 16 1-12 8-23 21-29 3 18-4 34-20 48Z" fill="#278C59"/><path d="M29 54C17 44 10 33 11 20c9 1 16 8 20 17 1-10 6-18 14-24-1 18-5 31-16 41Z" fill="#F1A23B"/><circle cx="22" cy="11" r="7" fill="#E99A35"/><path d="M32 55c-2-13 2-26 16-38" stroke="#1C5EAD" stroke-width="5" stroke-linecap="round"/></svg>
+    </span>
+    <span><span class="brand-name">SEVA 2.0</span><span class="brand-tagline">Serve · Empower · Unite</span></span>
+  </a>
+  <nav class="primary-navigation" aria-label="Main navigation">
+    <a class="active" href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#quick-services">Schemes</a>
+    <a href="#application-status">Track Application</a>
+    <a href="#help">Help</a>
+  </nav>
+  <div class="header-actions"><button class="language" type="button">◎ &nbsp;English⌄</button><button class="login-btn" type="button" onclick="document.getElementById('application-status').scrollIntoView({behavior:'smooth'})">Login</button></div>
+</header>
+<main id="main-content">
+  <section class="hero-section" id="home">
+    <svg class="tricolor" viewBox="0 0 320 150" aria-hidden="true"><path d="M0 30 Q150 100 320 0" stroke="#E89A37" stroke-width="24" fill="none"/><path d="M0 76 Q150 146 320 46" stroke="#fff" stroke-width="24" fill="none"/><path d="M0 122 Q150 192 320 92" stroke="#238B58" stroke-width="24" fill="none"/></svg>
+    <svg class="hero-building" viewBox="0 0 620 330" aria-hidden="true">
+      <defs><linearGradient id="skybuilding" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".8"/></linearGradient></defs>
+      <path d="M20 290h580" stroke="#8ba9ce" stroke-width="5"/>
+      <path d="M85 150h435v140H85z" fill="#f8fbff" stroke="#9db2cf" stroke-width="3"/>
+      <path d="M65 150 300 83l240 67Z" fill="#e8f0fa" stroke="#9db2cf" stroke-width="3"/>
+      <path d="M245 84q55-92 110 0Z" fill="#dce8f7" stroke="#8ea6c6" stroke-width="3"/>
+      <path d="M285 84V42h30v42" fill="#edf4fc" stroke="#8ea6c6" stroke-width="3"/>
+      <path d="M300 42V18" stroke="#6f8caf" stroke-width="3"/>
+      <path d="M110 166v112M155 166v112M200 166v112M245 166v112M355 166v112M400 166v112M445 166v112M490 166v112" stroke="#a8bad1" stroke-width="13"/>
+      <path d="M92 290h420" stroke="#7f9abb" stroke-width="8"/>
+      <path d="M30 290q25-40 55 0m445 0q25-45 65 0" fill="#6d9a74" opacity=".75"/>
+      <path d="M0 306h620" stroke="#b5c8e0" stroke-width="12"/>
+      <g fill="#6c9d79"><circle cx="58" cy="260" r="24"/><circle cx="540" cy="260" r="30"/><circle cx="575" cy="267" r="22"/><circle cx="90" cy="270" r="17"/></g>
+    </svg>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Your trusted digital public service platform</p>
+        <h1>Government Services,<br>Made Simpler.</h1>
+        <p class="intro">Your one-stop platform for schemes, applications and grievance redressal.</p>
+        <form class="search-panel" id="hero-search-form" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="hero-search" type="search" placeholder="Search for schemes, services or ask a question..." aria-label="Search schemes and services">
+          <button class="primary-btn" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="location-strip" aria-labelledby="state-heading">
+    <h2 class="section-title" id="state-heading">Select Your State</h2>
+    <div class="state-grid">
+      <button class="state-card" type="button" data-state="Chhattisgarh"><span class="state-symbol" style="color:#2861ad">◆</span>Chhattisgarh</button>
+      <button class="state-card" type="button" data-state="Maharashtra"><span class="state-symbol" style="color:#e49a3a">◆</span>Maharashtra</button>
+      <button class="state-card" type="button" data-state="Odisha"><span class="state-symbol" style="color:#278e59">◆</span>Odisha</button>
+      <button class="state-card" type="button" data-state="Madhya Pradesh"><span class="state-symbol" style="color:#7895df">◆</span>Madhya Pradesh</button>
+    </div>
+    <p class="feedback" id="state-feedback" aria-live="polite"></p>
+  </section>
+  <section class="quick-section" id="quick-services" aria-labelledby="quick-heading">
+    <h2 class="section-title" id="quick-heading">Quick Services</h2>
+    <div class="quick-grid">
+      <button class="quick-card" type="button" data-category="education"><span class="quick-icon">🎓</span>Education</button>
+      <button class="quick-card" type="button" data-category="welfare"><span class="quick-icon">🌱</span>Agriculture</button>
+      <button class="quick-card" type="button" data-category="health"><span class="quick-icon">✚</span>Health</button>
+      <button class="quick-card" type="button" data-category="land"><span class="quick-icon">⌂</span>Housing</button>
+      <button class="quick-card" type="button" data-category="employment"><span class="quick-icon">▣</span>Employment</button>
+      <button class="quick-card" type="button" data-category="welfare"><span class="quick-icon">♟</span>Social Welfare</button>
+    </div>
+  </section>
+  <section class="content-section" id="services" aria-labelledby="services-title">
+    <div class="section-heading"><div><p class="eyebrow">Explore SEVA 2.0</p><h2 id="services-title">Popular Government Services</h2><p>Find the service you need with simple, clear information.</p></div></div>
+    <div class="filter-row"><label for="service-category">Filter by category</label><select id="service-category"><option value="">All services</option><option value="certificates">Certificates & Documents</option><option value="identity">Identity & Registration</option><option value="welfare">Welfare & Benefits</option><option value="land">Land & Property</option><option value="utilities">Utilities & Local Services</option><option value="education">Education</option><option value="employment">Employment</option><option value="grievance">Complaints & Grievances</option><option value="health">Health</option></select></div>
+    <div class="service-list" id="service-list" aria-live="polite">
+      <article class="service-card" data-category="certificates"><div class="card-top"><span class="service-icon">📄</span><span class="service-tag">Documents</span></div><h3>Birth Certificate</h3><p>Information about applying for or requesting a birth certificate.</p><a href="#service-details" data-service="Birth Certificate">View service <span>→</span></a></article>
+      <article class="service-card" data-category="certificates"><div class="card-top"><span class="service-icon">📋</span><span class="service-tag">Documents</span></div><h3>Income Certificate</h3><p>Learn about income certificate eligibility and application requirements.</p><a href="#service-details" data-service="Income Certificate">View service <span>→</span></a></article>
+      <article class="service-card" data-category="certificates"><div class="card-top"><span class="service-icon">🏠</span><span class="service-tag">Documents</span></div><h3>Residence Certificate</h3><p>Find information about residence and domicile certificate services.</p><a href="#service-details" data-service="Residence Certificate">View service <span>→</span></a></article>
+      <article class="service-card" data-category="identity"><div class="card-top"><span class="service-icon">🪪</span><span class="service-tag">Registration</span></div><h3>Registration Services</h3><p>Explore sample identity and civil registration service information.</p><a href="#service-details" data-service="Registration Services">View service <span>→</span></a></article>
+      <article class="service-card" data-category="welfare"><div class="card-top"><span class="service-icon">🤝</span><span class="service-tag">Benefits</span></div><h3>Welfare Schemes</h3><p>Browse information about public welfare schemes and benefit programmes.</p><a href="#service-details" data-service="Welfare Schemes">View service <span>→</span></a></article>
+      <article class="service-card" data-category="land"><div class="card-top"><span class="service-icon">🗺️</span><span class="service-tag">Property</span></div><h3>Land Records</h3><p>Explore sample land record and property information services.</p><a href="#service-details" data-service="Land Records">View service <span>→</span></a></article>
+      <article class="service-card" data-category="utilities"><div class="card-top"><span class="service-icon">💡</span><span class="service-tag">Local services</span></div><h3>Local Utility Services</h3><p>Find information about selected municipal and utility services.</p><a href="#service-details" data-service="Local Utility Services">View service <span>→</span></a></article>
+      <article class="service-card" data-category="education"><div class="card-top"><span class="service-icon">🎓</span><span class="service-tag">Education</span></div><h3>Education Services</h3><p>Explore sample education-related services, forms and information.</p><a href="#service-details" data-service="Education Services">View service <span>→</span></a></article>
+      <article class="service-card" data-category="employment"><div class="card-top"><span class="service-icon">💼</span><span class="service-tag">Employment</span></div><h3>Employment Services</h3><p>Find sample employment registration and career service information.</p><a href="#service-details" data-service="Employment Services">View service <span>→</span></a></article>
+      <article class="service-card" data-category="grievance"><div class="card-top"><span class="service-icon">📣</span><span class="service-tag">Public support</span></div><h3>Submit a Grievance</h3><p>Learn how a public grievance submission and tracking flow may work.</p><a href="#service-details" data-service="Submit a Grievance">View service <span>→</span></a></article>
+      <article class="service-card" data-category="health"><div class="card-top"><span class="service-icon">✚</span><span class="service-tag">Health</span></div><h3>Health Services</h3><p>Explore sample public health services and citizen support information.</p><a href="#service-details" data-service="Health Services">View service <span>→</span></a></article>
+    </div>
+    <p class="feedback" id="service-feedback" aria-live="polite"></p>
+  </section>
+  <section class="info-grid">
+    <div class="info-panel" id="service-details"><p class="eyebrow">Service desk</p><h2 id="service-details-title">Service Information</h2><p id="service-details-content">Select any service above to view its information. This sample portal helps citizens discover services and understand where to begin.</p></div>
+    <div class="info-panel" id="application-status"><p class="eyebrow">Stay updated</p><h2>Track Your Application</h2><p>Enter your reference number to view a sample application status.</p><form id="tracking-form" class="form-row"><input id="application-number" type="text" placeholder="Application reference number" required><button class="primary-btn" type="submit">Track</button></form><p class="status-note" id="tracking-feedback" role="status" aria-live="polite">Keep your application reference number handy.</p></div>
+  </section>
+  <section class="content-section" id="help" style="padding-top:0">
+    <div class="info-panel"><p class="eyebrow">We are here to help</p><h2>Help & Support</h2><p>Need assistance navigating the sample portal? Contact the SEVA support team for guidance.</p><a class="help-link" href="mailto:support@seva.example">Contact support →</a></div>
+  </section>
+</main>
+<footer class="site-footer"><p>SEVA 2.0 · Serve · Empower · Unite</p><p class="footer-note">This is a sample website and is not an official government portal.</p><p class="footer-note">© 2026 SEVA 2.0</p></footer>
+<script>
+const categorySelect=document.getElementById('service-category');
+const serviceCards=[...document.querySelectorAll('.service-card')];
+const serviceSearch=document.getElementById('hero-search');
+const serviceFeedback=document.getElementById('service-feedback');
+function filterServices(){
+  const category=categorySelect.value;
+  const query=serviceSearch.value.trim().toLowerCase();
+  let visible=0;
+  serviceCards.forEach(card=>{
+    const matchesCategory=!category||card.dataset.category===category;
+    const matchesQuery=!query||card.textContent.toLowerCase().includes(query);
+    card.hidden=!(matchesCategory&&matchesQuery);
+    if(!card.hidden)visible++;
+  });
+  serviceFeedback.textContent=visible?`${visible} service${visible===1?'':'s'} found.`:'No matching services found. Try another keyword or category.';
+}
+categorySelect.addEventListener('change',filterServices);
+document.getElementById('hero-search-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  categorySelect.value='';
+  filterServices();
+  document.getElementById('services').scrollIntoView({behavior:'smooth'});
+});
+document.querySelectorAll('.quick-card').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.quick-card').forEach(item=>item.classList.remove('selected'));
+    button.classList.add('selected');
+    categorySelect.value=button.dataset.category;
+    filterServices();
+    document.getElementById('services').scrollIntoView({behavior:'smooth'});
+  });
+});
+document.querySelectorAll('.state-card').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.state-card').forEach(item=>item.classList.remove('selected'));
+    button.classList.add('selected');
+    document.getElementById('state-feedback').textContent=`Showing sample services for ${button.dataset.state}.`;
+  });
+});
+document.getElementById('service-list').addEventListener('click',event=>{
+  const link=event.target.closest('[data-service]');
+  if(!link)return;
+  const name=link.dataset.service;
+  document.getElementById('service-details-title').textContent=name;
+  document.getElementById('service-details-content').textContent=`You selected ${name}. This sample page would provide eligibility, required documents, application steps and relevant department information for this service.`;
+});
+document.getElementById('tracking-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const reference=document.getElementById('application-number').value.trim();
+  document.getElementById('tracking-feedback').textContent=`Sample portal: reference ${reference} is not connected to a live government database.`;
+});
+document.querySelectorAll('.primary-navigation a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.primary-navigation a').forEach(item=>item.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
